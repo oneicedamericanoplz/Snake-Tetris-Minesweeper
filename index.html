@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PIXEL ARCADE // Snake · Tetris · Minesweeper</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+ 
+<div class="crt">
+  <div class="scanlines"></div>
+  <div class="vignette"></div>
+ 
+  <!-- ============ CABINET HEADER ============ -->
+  <header class="cabinet-header">
+    <div class="marquee">
+      <span class="marquee-text">PIXEL ARCADE</span>
+    </div>
+    <nav class="game-select" id="gameSelect">
+      <button class="cab-btn" data-game="snake" id="btn-snake">
+        <span class="cab-btn-glyph">▲</span> SNAKE
+      </button>
+      <button class="cab-btn" data-game="tetris" id="btn-tetris">
+        <span class="cab-btn-glyph">▦</span> TETRIS
+      </button>
+      <button class="cab-btn" data-game="minesweeper" id="btn-minesweeper">
+        <span class="cab-btn-glyph">✹</span> MINES
+      </button>
+    </nav>
+  </header>
+ 
+  <!-- ============ MAIN SCREEN ============ -->
+  <main class="screen-frame">
+ 
+    <!-- ---------- START / MENU SCREEN ---------- -->
+    <section class="game-panel active" id="panel-menu">
+      <div class="menu-wrap">
+        <h1 class="glitch" data-text="PIXEL ARCADE">PIXEL ARCADE</h1>
+        <p class="menu-sub">SELECT A CARTRIDGE TO BEGIN</p>
+        <div class="cartridge-grid">
+          <button class="cartridge" data-game="snake">
+            <div class="cart-icon snake-icon"></div>
+            <span>SNAKE</span>
+          </button>
+          <button class="cartridge" data-game="tetris">
+            <div class="cart-icon tetris-icon"></div>
+            <span>TETRIS</span>
+          </button>
+          <button class="cartridge" data-game="minesweeper">
+            <div class="cart-icon mines-icon"></div>
+            <span>MINESWEEPER</span>
+          </button>
+        </div>
+        <p class="menu-hint">Use ARROW KEYS or ON-SCREEN CONTROLS once inside a game</p>
+      </div>
+    </section>
+ 
+    <!-- ---------- SNAKE ---------- -->
+    <section class="game-panel" id="panel-snake">
+      <div class="hud">
+        <button class="back-btn" data-back>◂ BACK</button>
+        <div class="hud-stat">SCORE <span id="snakeScore">0</span></div>
+        <div class="hud-stat">BEST <span id="snakeBest">0</span></div>
+        <button class="hud-action" id="snakePause">PAUSE</button>
+      </div>
+      <div class="stage">
+        <canvas id="snakeCanvas" width="400" height="400"></canvas>
+        <div class="overlay" id="snakeOverlay">
+          <div class="overlay-box">
+            <p class="overlay-title">SNAKE</p>
+            <p class="overlay-msg" id="snakeOverlayMsg">Press START to play</p>
+            <button class="overlay-btn" id="snakeStartBtn">START</button>
+          </div>
+        </div>
+      </div>
+      <div class="touch-controls" id="snakeTouch">
+        <div class="dpad">
+          <button data-dir="up" class="dpad-up">▲</button>
+          <button data-dir="left" class="dpad-left">◀</button>
+          <button data-dir="right" class="dpad-right">▶</button>
+          <button data-dir="down" class="dpad-down">▼</button>
+        </div>
+      </div>
+      <p class="controls-hint">Arrow Keys / WASD to move · Space to pause</p>
+    </section>
+ 
+    <!-- ---------- TETRIS ---------- -->
+    <section class="game-panel" id="panel-tetris">
+      <div class="hud">
+        <button class="back-btn" data-back>◂ BACK</button>
+        <div class="hud-stat">SCORE <span id="tetrisScore">0</span></div>
+        <div class="hud-stat">LINES <span id="tetrisLines">0</span></div>
+        <div class="hud-stat">LEVEL <span id="tetrisLevel">1</span></div>
+        <button class="hud-action" id="tetrisPause">PAUSE</button>
+      </div>
+      <div class="tetris-layout">
+        <div class="stage">
+          <canvas id="tetrisCanvas" width="300" height="600"></canvas>
+          <div class="overlay" id="tetrisOverlay">
+            <div class="overlay-box">
+              <p class="overlay-title">TETRIS</p>
+              <p class="overlay-msg" id="tetrisOverlayMsg">Press START to play</p>
+              <button class="overlay-btn" id="tetrisStartBtn">START</button>
+            </div>
+          </div>
+        </div>
+        <div class="tetris-side">
+          <div class="side-box">
+            <p class="side-label">NEXT</p>
+            <canvas id="tetrisNext" width="120" height="120"></canvas>
+          </div>
+        </div>
+      </div>
+      <div class="touch-controls" id="tetrisTouch">
+        <div class="tetris-buttons">
+          <button data-taction="left">◀</button>
+          <button data-taction="rotate">⟳</button>
+          <button data-taction="right">▶</button>
+          <button data-taction="down">▼</button>
+          <button data-taction="drop">DROP</button>
+        </div>
+      </div>
+      <p class="controls-hint">◀ ▶ move · ▲ / X rotate · ▼ soft drop · Space hard drop</p>
+    </section>
+ 
+    <!-- ---------- MINESWEEPER ---------- -->
+    <section class="game-panel" id="panel-minesweeper">
+      <div class="hud">
+        <button class="back-btn" data-back>◂ BACK</button>
+        <div class="hud-stat">MINES <span id="minesCount">10</span></div>
+        <div class="hud-stat">TIME <span id="minesTimer">000</span></div>
+        <button class="hud-action" id="minesReset">RESET</button>
+      </div>
+      <div class="mines-difficulty" id="minesDifficulty">
+        <button class="diff-btn active" data-diff="easy">EASY</button>
+        <button class="diff-btn" data-diff="medium">MEDIUM</button>
+        <button class="diff-btn" data-diff="hard">HARD</button>
+      </div>
+      <div class="stage">
+        <div id="minesGrid" class="mines-grid"></div>
+        <div class="overlay" id="minesOverlay">
+          <div class="overlay-box">
+            <p class="overlay-title" id="minesOverlayTitle">MINESWEEPER</p>
+            <p class="overlay-msg" id="minesOverlayMsg">Left-click to reveal, right-click to flag</p>
+            <button class="overlay-btn" id="minesStartBtn">START</button>
+          </div>
+        </div>
+      </div>
+      <p class="controls-hint">Left click: reveal · Right click / long-press: flag</p>
+    </section>
+ 
+  </main>
+ 
+  <footer class="cabinet-footer">
+    <span>© PIXEL ARCADE — BUILT WITH HTML · CSS · JS</span>
+  </footer>
+</div>
+ 
+<script src="script.js"></script>
+</body>
+</html>
